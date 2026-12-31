@@ -52,6 +52,9 @@ sources:
   rebresearch:
     title: REB Research blog, March 2021 (about 1.2 gr of powder)
     url: https://blog.rebresearch.com/2021/03/
+  cci:
+    title: CCI Standard Velocity, 22 LR, 40 grain Lead Round Nose, 1070 fps
+    url: https://www.cci-ammunition.com/rimfire/cci/standard-velocity/6-32.html
 
 # Nose shape is estimated from bullet type. It sets the outline the solver sees.
 bullets:
@@ -64,8 +67,19 @@ bullets:
     length_note: "From mass, nose shape and a mean density"
     nose: { shape: round, length_in: 0.2, meplat_in: 0.04 }
     base: { shape: flat }
+  lrn-40:
+    name: CCI Standard Velocity 40 gr lead round nose
+    weight_gr: 40
+    diameter_in: 0.2235
+    length_in: 0.4271
+    length_kind: estimated
+    length_note: "Same 40 gr round-nose estimate as cprn-40; CCI does not publish the length. Standard Velocity is unplated lead, not copper-plated"
+    nose: { shape: round, length_in: 0.2, meplat_in: 0.04 }
+    base: { shape: flat }
 
 loads:
   - { id: 40-minimag-4in, bullet: cprn-40, powder: rimfire-generic, charge_gr: 1.2, overall_length_in: 0.985, test_barrel_in: 4.0, velocity_fps: 1014, pressure_psi: null, source: bbti, page: "22 page" }
   - { id: 40-minimag-8in, bullet: cprn-40, powder: rimfire-generic, charge_gr: 1.2, overall_length_in: 0.985, test_barrel_in: 8.0, velocity_fps: 1158, pressure_psi: null, source: bbti, page: "22 page" }
   - { id: 40-minimag-16in, bullet: cprn-40, powder: rimfire-generic, charge_gr: 1.2, overall_length_in: 0.985, test_barrel_in: 16.0, velocity_fps: 1207, pressure_psi: null, source: bbti, page: "22 page" }
+  # Charge is fitted, not published. CCI does not state the test barrel, so the SAAMI 24 in rimfire barrel is assumed.
+  - { id: 40-sv-24in, bullet: lrn-40, powder: rimfire-generic, charge_gr: 1.0347, overall_length_in: 0.985, test_barrel_in: 24.0, velocity_fps: 1070, pressure_psi: null, source: cci, page: "product page", excluded_from_fit: "charge is fitted to the published velocity; CCI does not publish the powder charge" }
